@@ -1,0 +1,193 @@
+@import "tailwindcss";
+
+:root {
+  --canvas: #f2f1ec;
+  --surface-tint: #e9e6de;
+  --surface-deep: #0f1c1a;
+  --ink: #141918;
+  --ink-muted: #525e5b;
+  --accent: #2d6a5b;
+  --accent-soft: #dce7e3;
+  --sand: #e6e2d8;
+}
+
+@theme inline {
+  --color-canvas: var(--canvas);
+  --color-surface-tint: var(--surface-tint);
+  --color-surface-deep: var(--surface-deep);
+  --color-ink: var(--ink);
+  --color-ink-muted: var(--ink-muted);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-sand: var(--sand);
+
+  --color-background: var(--canvas);
+  --color-foreground: var(--ink);
+
+  --font-display: var(--font-display), "Cormorant Garamond", Georgia, serif;
+  --font-sans: var(--font-sans), "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+}
+
+@layer base {
+  html {
+    background-color: var(--canvas);
+    color: var(--ink);
+    font-family: var(--font-sans), "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+    scroll-behavior: smooth;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background-color: var(--canvas);
+    color: var(--ink);
+    font-family: var(--font-sans), "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+    min-height: 100svh;
+    overflow-x: clip;
+  }
+
+  ::selection {
+    background-color: var(--accent-soft);
+    color: var(--surface-deep);
+  }
+
+  :where(a, button, input, select, textarea, [tabindex]):focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display), "Cormorant Garamond", Georgia, serif;
+    letter-spacing: -0.02em;
+  }
+}
+
+@keyframes kenBurnsHero {
+  0% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+  100% {
+    transform: scale(1.09) translate3d(-1.5%, -1%, 0);
+  }
+}
+
+@keyframes mistDrift {
+  0% {
+    transform: translate3d(-4%, 0, 0);
+    opacity: 0.28;
+  }
+  100% {
+    transform: translate3d(4%, -2%, 0);
+    opacity: 0.52;
+  }
+}
+
+@keyframes cloudDriftSlow {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes cloudDriftMid {
+  0% {
+    transform: translate3d(-50%, 0, 0);
+  }
+  50% {
+    transform: translate3d(-25%, -6px, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes sunbeamPulse {
+  0% {
+    opacity: 0.16;
+    transform: skewX(-12deg) scaleX(0.95);
+  }
+  100% {
+    opacity: 0.42;
+    transform: skewX(-9deg) scaleX(1.06);
+  }
+}
+
+@keyframes floatGentle {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(0, -10px, 0);
+  }
+}
+
+@keyframes soundBar {
+  0% {
+    transform: scaleY(0.32);
+  }
+  100% {
+    transform: scaleY(1);
+  }
+}
+
+.animate-ken-burns {
+  animation: kenBurnsHero 24s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+.animate-mist-drift {
+  animation: mistDrift 18s ease-in-out infinite alternate;
+  will-change: transform, opacity;
+}
+
+.animate-cloud-slow {
+  animation: cloudDriftSlow 38s linear infinite;
+  will-change: transform;
+}
+
+.animate-cloud-mid {
+  animation: cloudDriftMid 26s linear infinite;
+  will-change: transform;
+}
+
+.animate-sunbeam {
+  animation: sunbeamPulse 12s ease-in-out infinite alternate;
+  will-change: transform, opacity;
+}
+
+.animate-float-gentle {
+  animation: floatGentle 7s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .animate-ken-burns,
+  .animate-mist-drift,
+  .animate-cloud-slow,
+  .animate-cloud-mid,
+  .animate-sunbeam,
+  .animate-float-gentle {
+    animation: none !important;
+    will-change: auto !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
